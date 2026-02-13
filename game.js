@@ -1,18 +1,18 @@
 const readline = require('readline');
 
-let n = Math.floor(Math.random() * 100) + 1;
+let number = Math.floor(Math.random() * 100) + 1;
 
 
-function juego(n_u) {
-    let a = Math.abs(n - n_u);
+function juego(numberuser) {
+    let diference = Math.abs(number - numberuser);
 
 
-    if (a == 0) {
+    if (diference == 0) {
         console.log("¡Felicidades! Adivinaste el número.");
         return true;
-    } else if (a <= 5) {
+    } else if (diference <= 5) {
         console.log("caliente");
-    } else if (a <= 10) {
+    } else if (diference <= 10) {
         console.log("tibio");
     } else {
         console.log("frio");
@@ -28,12 +28,12 @@ const rl = readline.createInterface({
 
 function preguntar() {
     rl.question('Ingresa un número entre 1 y 100: ', (input) => {
-        let n_u = parseInt(input);
-        if (isNaN(n_u) || n_u < 1 || n_u > 100) {
+        let numberuser = parseInt(input);
+        if (isNaN(numberuser) || numberuser < 1 || numberuser > 100) {
             console.log("Por favor, ingresa un número válido entre 1 y 100.");
             preguntar();
         } else {
-            if (juego(n_u)) {
+            if (juego(numberuser)) {
                 rl.close();
             } else {
                 preguntar();
