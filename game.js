@@ -8,14 +8,14 @@ function juego(numberuser) {
 
 
     if (diference == 0) {
-        console.log("¡Felicidades! Adivinaste el número.");
+        console.log("Eres la monda mano, ve y haz un chance.");
         return true;
     } else if (diference <= 5) {
-        console.log("caliente");
+        console.log("Caliente como el catatumbo");
     } else if (diference <= 10) {
-        console.log("tibio");
+        console.log("Tibio como rolo bailando champeta");
     } else {
-        console.log("frio");
+        console.log("Mas frio que el medellin");
     }
     return false;
 }
@@ -30,7 +30,7 @@ function preguntar() {
     rl.question('Ingresa un número entre 1 y 100: ', (input) => {
         let numberuser = parseInt(input);
         if (isNaN(numberuser) || numberuser < 1 || numberuser > 100) {
-            console.log("Por favor, ingresa un número válido entre 1 y 100.");
+            console.log("Papi yo hablo en chino o que, ingresa un número entre 1 y 100.");
             preguntar();
         } else {
             if (juego(numberuser)) {
@@ -43,5 +43,5 @@ function preguntar() {
 }
 
 
-console.log("¡Bienvenido al juego de adivinanza! Adivina el número entre 1 y 100.");
+console.log("Adivina el número version colombia");
 preguntar(); 
